@@ -1,0 +1,85 @@
+    <html>
+        <head>
+            <style>
+                body {
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    align-items: center;
+                    min-height: 100vh;
+                }
+            </style>
+            <title>Timer</title>
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+        </head>
+        <body style="background-color:black; color:white;">
+            <div class="container text-center">
+                <div>
+                    <h1>Timer</h1>
+                </div>
+                    <div class="d-flex justify-content-center gap-2 my-3 mx-auto" style="max-width: 300px;">
+                        <input type="number" id="input-hours" class="form-control bg-dark text-white" placeholder="HH" min="0">
+                        <input type="number" id="input-minutes" class="form-control bg-dark text-white" placeholder="MM" min="0" max="59">
+                        <input type="number" id="input-seconds" class="form-control bg-dark text-white" placeholder="SS" min="0" max="59">
+                    </div>
+                    <div>
+                    <p id="timer-time">00:00:00</p>
+                    <button type="button" class="btn btn-dark" onclick="starttimer()">Start</button>
+                    <button type="button" class="btn btn-dark" onclick="stoptimer()">Stop</button>
+                    <button type="button" class="btn btn-dark" onclick="resettimer()">Reset</button>
+                </div>
+            </div>
+        </body>
+        <script>
+            let hours=0;
+            let minutes=0;
+            let seconds=0;
+            let timer=null;
+            function updateDisplay() {
+                let h=String(hours).padStart(2,'0');
+                let m=String(minutes).padStart(2,'0');
+                let s=String(seconds).padStart(2,'0');
+                document.getElementById('timer-time').textContent=`${h}:${m}:${s}`;
+            }
+            function starttimer() {
+                if (timer!=null)
+                return;
+                hours=parseInt(document.getElementById('input-hours').value)||0;
+                minutes=parseInt(document.getElementById('input-minutes').value)||0;
+                seconds=parseInt(document.getElementById('input-seconds').value)||0;
+                updateDisplay();
+                timer=setInterval(()=>{
+                    if (hours==0 && minutes==0 && seconds==0) {
+                        stoptimer();
+                        alert("Time's up!");
+                        return;
+                    }
+                    if (seconds==0) {
+                        if (minutes==0) {
+                            hours--;
+                            minutes=59;
+                            seconds=59;
+                        } else {
+                            minutes--;
+                            seconds=59;
+                        }
+                    } else {
+                        seconds--;
+                    }
+                    updateDisplay();
+                },1000);
+            }
+            function stoptimer() {
+                clearInterval(timer);
+                timer=null;
+            }
+            function resettimer() {
+                stoptimer();
+                hours=0;
+                minutes=0;
+                seconds=0;
+                updateDisplay();
+            }   
+        </script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    </html>
